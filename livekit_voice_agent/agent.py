@@ -12,7 +12,6 @@ from tool import transfer_to_human, end_call, initiate_call
 
 load_dotenv(".env")
 
-
 class Assistant(Agent):
     def __init__(self, is_outbound: bool = False):
         self.is_outbound = is_outbound
@@ -41,6 +40,7 @@ async def entrypoint(ctx: agents.JobContext):
         tts="elevenlabs/eleven_turbo_v2_5:Xb7hH8MSUJpSbSDYk0k2",
         vad=silero.VAD.load(),
         turn_detection=MultilingualModel(),
+        use_tts_aligned_transcript=True,
     )
 
     await session.start(

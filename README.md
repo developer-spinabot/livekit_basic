@@ -1,60 +1,54 @@
-# 🎙️ LiveKit Voice Agent
+#  LiveKit Voice Agent
 
-A production-ready voice agent built with LiveKit Agents, featuring real-time speech processing, AI-powered responses, and seamless integration with LiveKit's real-time communication platform. This agent can handle voice interactions, process natural language, and integrate with various AI services.
+A production-ready voice agent built with LiveKit Agents, featuring real-time speech processing, AI-powered responses, and seamless integration with LiveKit's real-time communication platform.
 
-## 🚀 Quick Start
+## Features
 
-### Prerequisites
+- Real-time voice interaction
+- AI-powered responses using Mistral AI
+- Noise cancellation and audio processing
+- Easy integration with LiveKit rooms
+- Telnyx phone number integration for PSTN calling
+- Customizable system prompts and behavior
+- Support for multiple voice models
+- Environment-based configuration
+
+##  Prerequisites
 
 - **Python 3.12+** - [Download Python](https://www.python.org/downloads/)
 - **UV** (recommended) or pip - [Install UV](https://github.com/astral-sh/uv)
 - **LiveKit Server** - [Get LiveKit Cloud](https://livekit.io/cloud) or [Self-host](https://docs.livekit.io/self-hosting/)
 - **Mistral AI API Key** - [Get API Key](https://console.mistral.ai/api-keys/)
+- **Telnyx Account** - [Sign up for Telnyx](https://telnyx.com/sign-up) (for phone number integration)
 - **FFmpeg** - Required for audio processing ([Installation Guide](https://ffmpeg.org/download.html))
 
-## 🛠️ Installation
+## 🚀 Quick Start
 
-1. **Clone and setup**
-   ```bash
-   # Clone the repository
-   git clone https://github.com/yourusername/livekit-voice-agent.git
-   cd livekit-voice-agent
-   
-   # Create and activate virtual environment (recommended)
-   python -m venv venv
-   source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-   
-   # Install with UV (faster and more reliable)
-   uv pip install -e .
-   
-   # Or with pip
-   # pip install -e .
-   ```
+### 1. Installation
 
-2. **Configure Environment**
-   
-   Copy the example environment file and update with your credentials:
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit the `.env` file with your configuration:
-   ```env
-   # Required: LiveKit Configuration
-   LIVEKIT_URL=wss://your-instance.livekit.cloud
-   LIVEKIT_API_KEY=your_api_key_here
-   LIVEKIT_API_SECRET=your_api_secret_here
-   
-   # Required: Mistral AI Configuration
-   MISTRAL_API_KEY=your_mistral_api_key_here
-   
-   # Optional: Voice Settings
-   VOICE_MODEL=eleven-mono
-   VOICE_SPEED=1.0
-   
-   # Optional: Logging
-   LOG_LEVEL=INFO
-   ```
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/livekit-voice-agent.git
+cd livekit-voice-agent
+
+# Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: .\venv\Scripts\activate
+
+# Install dependencies with UV (recommended)
+uv pip install -e .
+
+# Or with pip
+# pip install -e .
+```
+
+### 2. Configuration
+
+Copy and configure the environment file:
+
+```bash
+cp .env.example .env
+```
 
 ## 📁 Project Structure
 
@@ -68,59 +62,102 @@ livekit-voice-agent/
 └── README.md          # This file
 ```
 
-## 🚀 Running the Agent
+## 🏃‍♂️ Running the Agent
 
-1. **Start the agent**
-   ```bash
-   # Basic usage
-   python -m livekit_voice_agent.agent
-   
-   # With custom room and identity
-   python -m livekit_voice_agent.agent --room my-room --identity assistant
-   
-   # With debug logging
-   LOG_LEVEL=DEBUG python -m livekit_voice_agent.agent
-   ```
+### Console Mode
+Run the agent in console mode:
 
-2. **Connect to the Agent**
-   
-   **Option 1: LiveKit Test App**
-   1. Go to [LiveKit Test App](https://meet.livekit.io/)
-   2. Enter the same room name you started the agent with
-   3. Start a voice call and interact with the agent
-   
-   **Option 2: Custom Client**
-   Use any LiveKit client SDK to connect to the room where the agent is running.
+```bash
+# Basic usage
+python -m livekit_voice_agent.agent console
 
-## ⚙️ Configuration
+# With custom room and identity
+python -m livekit_voice_agent.agent console --room my-room --identity assistant
 
-### Agent Settings
-Modify `agent.py` to customize:
-- Voice model and parameters
-- Audio processing settings
+# With debug logging
+LOG_LEVEL=DEBUG python -m livekit_voice_agent.agent console
+```
+
+### Development Mode
+For development with hot-reloading:
+
+```bash
+python -m livekit_voice_agent.agent dev
+```
+
+Telynx phone number : +17328633049
+
+### Connecting to the Agent
+
+#### Option 1: LiveKit Test App
+1. Go to [LiveKit Test App](https://meet.livekit.io/)
+2. Enter the room name you started the agent with
+3. Start a voice call to interact with the agent
+
+#### Option 2: Custom Client
+Use any LiveKit client SDK to connect to the agent's room.
+
+## 🐛 Debugging Common Issues
+
+### No Audio Detected
+```
+❌ No audio input detected
+```
+- Verify microphone permissions in your system settings
+- Check if the correct audio input device is selected
+- Ensure FFmpeg is installed and in your PATH
+
+### Connection Issues
+```
+❌ Failed to connect to LiveKit server
+```
+- Verify `LIVEKIT_URL` starts with `wss://`
+- Check if API key/secret are correct and have proper permissions
+- Ensure your LiveKit server is running and accessible
+
+### Dependency Conflicts
+```bash
+# Check for conflicts
+uv pip check
+
+# Resolve conflicts
+uv pip install --upgrade-strategy=only-if-needed -e .
+```
+
+### Logs
+For more detailed information, check the logs with:
+```bash
+LOG_LEVEL=DEBUG python -m livekit_voice_agent.agent
+```
+
+### File-based Configuration
+
+#### `agent.py`
+- Voice model and audio processing settings
 - Timeout and retry configurations
+- Connection parameters
 
-### System Prompt
-Edit `prompt.py` to adjust:
+#### `prompt.py`
+- System prompts and conversation templates
 - Agent personality and behavior
-- Response style and formatting
-- Context and memory settings
+- Response formatting rules
 
-### Tools
-Enhance `tool.py` to add:
-- New functionality via custom tools
+#### `tool.py`
+- Custom tools and utilities
 - API integrations
-- Data processing utilities
+- Data processing functions
 
-### Environment Variables
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `LIVEKIT_URL` | Yes | WebSocket URL of your LiveKit server |
-| `LIVEKIT_API_KEY` | Yes | API key for LiveKit server |
-| `LIVEKIT_API_SECRET` | Yes | API secret for LiveKit server |
-| `MISTRAL_API_KEY` | Yes | API key for Mistral AI |
-| `VOICE_MODEL` | No | Voice model to use (default: eleven-mono) |
-| `LOG_LEVEL` | No | Logging level (DEBUG, INFO, WARNING, ERROR) |
+## 📁 Project Structure
+
+```
+livekit-voice-agent/
+├── agent.py           # Main agent implementation
+├── prompt.py          # System prompts and templates
+├── tool.py            # Custom tools and utilities
+├── pyproject.toml     # Project configuration
+├── .env.example       # Example environment file
+└── README.md          # This file
+```
 
 ## Development
 
@@ -181,29 +218,7 @@ uv pip install --upgrade-strategy=only-if-needed -e .
 
 ### Getting Help
 - Check the [LiveKit Documentation](https://docs.livekit.io/)
-- Search [LiveKit Community](https://github.com/livekit/livekit/discussions)
-- [Open an Issue](https://github.com/yourusername/livekit-voice-agent/issues) for bugs or feature requests
+- Search [LiveKit Community](https://github.com/livekit/livek
 
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [LiveKit](https://livekit.io/) for the amazing real-time platform
-- [Mistral AI](https://mistral.ai/) for powerful language models
-- All contributors who help improve this project
-
----
 
 by ~chaitanya ♥️
